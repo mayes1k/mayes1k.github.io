@@ -108,11 +108,6 @@ function renderSocials() {
   const links = [
     ['GitHub', `https://github.com/${U}`, 'github'],
     ['Telegram', CONFIG.TELEGRAM.url, 'telegram'],
-    ['Discord', `https://discord.com/users/${CONFIG.DISCORD_ID}`, 'discord'],
-    ['X (Twitter)', 'https://x.com/mayes1k_', 'x'],
-    ['Ko-fi', 'https://ko-fi.com/mayes1k', 'kofi'],
-    ['Steam', 'https://steamcommunity.com/id/mayes1k/', 'steam'],
-    ['Newgrounds', 'https://mayes1k.newgrounds.com/', 'newgrounds'],
     ['Email', 'mailto:' + CONFIG.EMAIL, 'mail'],
   ];
   $('#socials').append(...links.map(([n, url, k]) =>
@@ -128,11 +123,6 @@ function renderUse() {
     return h('li', { style: `--ic:${brandColor(key)}`, class: href ? 'has-link' : null },
       href ? h('a', { class: 'row-link', href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${name} — official site` }, inner, h('span', { class: 'ext', 'aria-hidden': 'true' }, '↗')) : inner);
   };
-  const hw = [
-    ['asus', 'ASUS TUF F15', 'laptop', 'https://www.asus.com/fr/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f15-2023/'],
-    ['intel', 'Intel Core i9-13900H', 'cpu'], ['nvidia', 'NVIDIA GeForce RTX 4060 8GB', 'gpu'],
-    ['ram', '16GB RAM', 'ram'], ['ssd', '1TB SSD', 'storage'], ['display', '15-inch FHD display', 'display'], ['keyboard', 'RGB backlit keyboard', 'keyboard'],
-  ];
   const sw = [
     ['telegram', 'Telegram', 'chat', 'https://telegram.org'],
     ['vscode', 'Visual Studio Code', 'editor', 'https://code.visualstudio.com'],
@@ -144,7 +134,6 @@ function renderUse() {
     ['spotify', 'Spotify', 'music', 'https://open.spotify.com/'],
   ];
   const lg = [['html', 'HTML', 'markup'], ['css', 'CSS', 'styling'], ['js', 'JavaScript', 'web'], ['python', 'Python', 'scripts'], ['node', 'Node.js', 'runtime'], ['java', 'Java', 'backend'], ['lua', 'Lua', 'scripting'], ['haxe', 'Haxe', 'cross-platform'], ['rust', 'Rust', 'systems']];
-  $('#use-hardware').append(...hw.map(r => row(...r)));
   $('#use-software').append(...sw.map(r => row(...r)));
   $('#use-languages').append(...lg.map(r => row(...r)));
 }
@@ -154,18 +143,9 @@ function renderContact() {
     h('div', { class: 'contact', style: `--ic:${brandColor(key)}` }, h('span', { class: 'c-ic', html: brand(key) }),
       h('div', { class: 'c-text' }, h('span', { class: 'k' }, label), h('span', { class: 'v' }, value)),
       h('a', { class: 'cover', href, target: href.startsWith('http') ? '_blank' : null, rel: 'noopener noreferrer', 'aria-label': `${label}: ${value}` }), extra);
-  const copyBtn = h('button', { type: 'button', class: 'copy', 'aria-label': 'Copy Discord username' }, 'COPY');
-  copyBtn.addEventListener('click', async () => {
-    const text = CONFIG.DISCORD_USERNAME;
-    try { await navigator.clipboard.writeText(text); }
-    catch { const t = h('textarea', { style: 'position:fixed;opacity:0' }); t.value = text; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
-    copyBtn.textContent = 'Copied!';
-    setTimeout(() => (copyBtn.textContent = 'COPY'), 1600);
-  });
   wrap.append(
     card('telegram', 'Telegram', CONFIG.TELEGRAM.handle, CONFIG.TELEGRAM.url),
-    card('mail', 'Email', CONFIG.EMAIL, 'mailto:' + CONFIG.EMAIL),
-    card('discord', 'Discord', CONFIG.DISCORD_USERNAME, `https://discord.com/users/${CONFIG.DISCORD_ID}`, copyBtn));
+    card('mail', 'Email', CONFIG.EMAIL, 'mailto:' + CONFIG.EMAIL));
 }
 async function loadVisitors() {
   if (!CONFIG.VISITOR_ENDPOINT) return;   // honest: no service configured -> hidden
@@ -179,13 +159,75 @@ async function loadVisitors() {
   } catch { /* leave hidden */ }
 }
 
+
+/* ================= language (EN <-> Darija algérienne) ================= */
+const I18N = {
+  en: {
+    typed: null,
+    about_lead: "Hey, I'm Bouktit Mayass, a self-taught developer. I learned to code at 11, in the middle of the COVID-19 lockdown, when staying home gave me the time to figure out how computers really work.",
+    about_p2: "I started with FNF modding, then fell in love with web development, system architecture and building products from scratch. Over the years I've made plenty of small projects, and each one taught me something new, from clean code to shipping something people can actually use.",
+    about_p3: "Today I'm ready for the next step: launching my own project, called REVLO.",
+    about_stack: "My main stack includes HTML, Python, JavaScript, Node.js and Java, and I also build Discord and Telegram bots.",
+    age_label: 'Age', age_unit: 'years',
+    h_about: 'about', h_projects: 'projects', h_use: 'what i use', h_contact: 'get in touch',
+    tagline: 'building websites, applications, bots, and other cool things',
+    doing: 'Currently doing', software: 'Software', languages: 'Languages',
+    st_repos: 'repos', st_stars: 'stars', st_dl: 'downloads', st_langs: 'languages',
+    m_list: 'list', m_carousel: 'carousel',
+    toggle: 'EN', toggle_label: 'Change language to Algerian Darija',
+  },
+  dz: {
+    typed: ['مطوّر', 'مطوّر مواقع', 'مطوّر بوتات', 'عاشق البرمجيات'],
+    about_lead: 'سلام، أنا بوكتيت مياس، مطوّر تعلمت وحدي. تعلمت البرمجة كي كان عمري 11 سنة، في وقت كوفيد-19 كي كنا قاعدين في الدار، وكانت عندي الفرصة نفهم كيفاش تخدم الكمبيوترات بالصح.',
+    about_p2: 'بديت بالموديفيكاسيون تاع FNF، وبعدها حبيت تطوير المواقع، وهندسة الأنظمة، وصنع المنتجات من الصفر. درت برشا مشاريع صغار في هاد السنين، وكل مشروع علمني حاجة جديدة، من كتابة الكود النقي حتى تخرج حاجة الناس تقدر تستعملها بصح.',
+    about_p3: 'دوك راني واجد للخطوة الجاية: نطلق مشروعي الخاص، اللي سميتو REVLO.',
+    about_stack: 'الستاك تاعي الأساسي فيه HTML و Python و JavaScript و Node.js و Java، ونصنع زادة بوتات Discord و Telegram.',
+    age_label: 'عمري', age_unit: 'سنة',
+    h_about: 'عليّا', h_projects: 'المشاريع', h_use: 'واش نستعمل', h_contact: 'تواصل معايا',
+    tagline: 'نصنع مواقع، تطبيقات، بوتات وحوايج أخرى مليحة',
+    doing: 'واش راني نخدم دوك', software: 'البرامج', languages: 'اللغات',
+    st_repos: 'مستودعات', st_stars: 'نجوم', st_dl: 'تحميلات', st_langs: 'لغات',
+    m_list: 'قائمة', m_carousel: 'عرض دوّار',
+    toggle: 'DZ', toggle_label: 'Passer en anglais / Switch to English',
+  },
+};
+let lang = 'en';
+try { if (localStorage.getItem('mayes:lang') === 'dz') lang = 'dz'; } catch {}
+function applyLang() {
+  const t = I18N[lang];
+  document.documentElement.lang = lang === 'dz' ? 'ar-DZ' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.dataset.i18n]; if (v == null) return;
+    el.textContent = v;
+    if (lang === 'dz') el.setAttribute('dir', 'auto'); else el.removeAttribute('dir');
+  });
+  const b = $('#lang-toggle'); b.textContent = t.toggle; b.setAttribute('aria-label', t.toggle_label);
+}
+function initLang() {
+  applyLang();
+  $('#lang-toggle').addEventListener('click', () => {
+    lang = lang === 'en' ? 'dz' : 'en';
+    try { localStorage.setItem('mayes:lang', lang); } catch {}
+    applyLang();
+  });
+}
+
+/* ================= live age (born 12 Feb 2009) ================= */
+const BIRTH = new Date(2009, 1, 12, 0, 0, 0, 0);
+function initAge() {
+  const el = $('#age'); if (!el) return;
+  const YEAR_MS = 365.2425 * 864e5;
+  const tick = () => { el.textContent = ((Date.now() - BIRTH.getTime()) / YEAR_MS).toFixed(9); requestAnimationFrame(tick); };
+  tick();
+}
+
 /* ================= typing ================= */
 function typing() {
-  const el = $('#typed'), words = CONFIG.TYPED_WORDS;
+  const el = $('#typed'); const W = () => (I18N[lang].typed || CONFIG.TYPED_WORDS); let words = W();
   if (REDUCED) { el.textContent = words[0]; return; }
   let w = 0, i = 0, del = false;
   (function tick() {
-    const word = words[w];
+    words = W(); const word = words[w % words.length];
     el.textContent = word.slice(0, i);
     let delay = del ? 45 : 90;
     if (!del && i === word.length) { del = true; delay = 1400; }
@@ -515,6 +557,7 @@ function initFavicon() {
 $('#year').textContent = new Date().getFullYear();
 renderSocials(); renderBadges(); renderUse(); renderContact(); setupModes();
 initHero(); initReveal(); initProgress(); initSpotlight(); initFavicon();
+initLang(); initAge();
 typing();
 loadWeather(); setInterval(loadWeather, CONFIG.WEATHER_REFRESH_MS);
 { const lbl = $('#presence').previousElementSibling; if (lbl) lbl.append(h('span', { class: 'lbl-ico', title: 'Discord activity', 'aria-label': 'Discord activity', html: brand('discord') })); }

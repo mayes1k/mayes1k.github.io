@@ -24,7 +24,7 @@
   </div>
   <h1>MAYES1k</h1>
   <p class="typed" aria-live="off"><span id="typed">developer</span><span class="caret" aria-hidden="true"></span></p>
-  <p class="tagline">building websites, applications, bots, and other cool things</p>
+  <p class="tagline" data-i18n="tagline">building websites, applications, bots, and other cool things</p>
   <p class="meta">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>
     <span>Limassol, Cyprus</span><span class="sep">·</span>
@@ -42,15 +42,18 @@
 </header>
 
 <section class="section container" id="about" aria-labelledby="about-h">
-  <h2 id="about-h">about</h2>
+  <h2 id="about-h" data-i18n="h_about">about</h2>
   <div class="about-grid">
     <div class="about-text">
-      <p class="lead">Hey, I'm MAYES1k, a developer from Limassol, Cyprus. I started with FNF modding, but eventually became interested in Web development, system architecture, and building products from scratch.</p>
-      <p class="sub">My main stack includes HTML and Python and JavaScript and Node.JS and Java, and I work in Discord bots and Telegram bots too.</p>
+      <p class="lead" data-i18n="about_lead">Hey, I'm Bouktit Mayass, a self-taught developer. I learned to code at 11, in the middle of the COVID-19 lockdown, when staying home gave me the time to figure out how computers really work.</p>
+      <p class="sub" data-i18n="about_p2">I started with FNF modding, then fell in love with web development, system architecture and building products from scratch. Over the years I've made plenty of small projects, and each one taught me something new, from clean code to shipping something people can actually use.</p>
+      <p class="sub" data-i18n="about_p3">Today I'm ready for the next step: launching my own project, called REVLO.</p>
+      <p class="sub" data-i18n="about_stack">My main stack includes HTML, Python, JavaScript, Node.js and Java, and I also build Discord and Telegram bots.</p>
+      <p class="age"><span data-i18n="age_label">Age</span> <b id="age" aria-hidden="true">0.000000000</b> <span data-i18n="age_unit">years</span></p>
       <ul class="badges" id="about-badges"></ul>
     </div>
     <aside>
-      <p class="label">Currently doing</p>
+      <p class="label" data-i18n="doing">Currently doing</p>
       <div class="presence" id="presence" aria-live="polite"><div class="muted">Loading presence…</div></div>
     </aside>
   </div>
@@ -58,18 +61,18 @@
 
 <section class="section container" id="projects" aria-labelledby="projects-h">
   <div class="section-head">
-    <h2 id="projects-h">projects</h2>
+    <h2 id="projects-h" data-i18n="h_projects">projects</h2>
     <div class="switch" role="group" aria-label="Projects display mode">
       <span class="pill" aria-hidden="true"></span>
-      <button type="button" data-mode="list" aria-pressed="false">list</button>
-      <button type="button" data-mode="carousel" aria-pressed="true">carousel</button>
+      <button type="button" data-mode="list" aria-pressed="false" data-i18n="m_list">list</button>
+      <button type="button" data-mode="carousel" aria-pressed="true" data-i18n="m_carousel">carousel</button>
     </div>
   </div>
   <div class="stats" id="stats">
-    <div class="stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="st-repos">—</b><span>repos</span></div></div>
-    <div class="stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21.100l1.500-7L2 9.300l7-.8z"/></svg><div><b id="st-stars">—</b><span>stars</span></div></div>
-    <div class="stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="st-dl">—</b><span>downloads</span></div></div>
-    <div class="stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b id="st-langs">—</b><span>languages</span></div></div>
+    <div class="stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="st-repos">—</b><span data-i18n="st_repos">repos</span></div></div>
+    <div class="stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3 6.500 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21.100l1.500-7L2 9.300l7-.8z"/></svg><div><b id="st-stars">—</b><span data-i18n="st_stars">stars</span></div></div>
+    <div class="stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="st-dl">—</b><span data-i18n="st_dl">downloads</span></div></div>
+    <div class="stat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b id="st-langs">—</b><span data-i18n="st_langs">languages</span></div></div>
   </div>
   <div class="projects" id="projects-view" data-mode="carousel">
     <p class="muted state" id="proj-state" aria-live="polite">Loading repositories…</p>
@@ -83,23 +86,22 @@
 </section>
 
 <section class="section container" id="use" aria-labelledby="use-h">
-  <h2 id="use-h">what i use</h2>
+  <h2 id="use-h" data-i18n="h_use">what i use</h2>
   <div class="use-grid">
-    <div><p class="label">Hardware</p><ul class="rows" id="use-hardware"></ul></div>
-    <div><p class="label">Software</p><ul class="rows" id="use-software"></ul></div>
-    <div><p class="label">Languages</p><ul class="rows" id="use-languages"></ul></div>
+    <div><p class="label" data-i18n="software">Software</p><ul class="rows" id="use-software"></ul></div>
+    <div><p class="label" data-i18n="languages">Languages</p><ul class="rows" id="use-languages"></ul></div>
   </div>
 </section>
 
 <section class="section container" id="contact" aria-labelledby="contact-h">
-  <h2 id="contact-h">get in touch</h2>
+  <h2 id="contact-h" data-i18n="h_contact">get in touch</h2>
   <div class="contact-grid" id="contact-grid"></div>
   <p class="visitors" id="visitors" hidden></p>
 </section>
 
 </main>
 <footer class="footer">
-  <div class="container footer-in"><span>MAYES1k · <span id="year">2026</span></span><span class="lang">EN</span></div>
+  <div class="container footer-in"><span>MAYES1k · <span id="year">2026</span></span><button type="button" class="lang" id="lang-toggle" aria-label="Change language">EN</button></div>
 </footer>
 <script src="icons.js"></script>
 <script src="smooth-scroll.js"></script>

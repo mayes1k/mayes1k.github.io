@@ -147,7 +147,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(42px,10vw,63px);li
 .retry{margin-left:7.5px;padding:3px 9px;border-radius:6px;border:1px solid var(--border-h);font-family:var(--mono);font-size:10px;color:var(--body)}
 
 /* what i use */
-.use-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22.5px}
+.use-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22.5px}
 .rows{display:flex;flex-direction:column;gap:6px}
 .rows li{display:flex;align-items:center;gap:9px;padding:0 12px;height:31.5px;border-radius:7.5px;background:var(--card);border:1px solid var(--border);transition:border-color .2s}
 .rows li:hover{border-color:var(--border-h)}
@@ -266,3 +266,9 @@ h2::after{content:"";position:absolute;left:0;bottom:-9px;height:2px;width:100%;
 /* discord icon in 'currently doing' */
 .label .lbl-ico{display:inline-flex;vertical-align:-2px;margin-left:6px;color:#fff}
 .label .lbl-ico svg{width:12px;height:12px;fill:#fff}
+/* about: live age + language toggle */
+.age{margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.age b{font-weight:400;color:#f1f2f5;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.footer button.lang{background:none;border:0;padding:4px 8px;margin:-4px -8px;cursor:pointer;font-family:var(--mono);font-size:10px;color:#6b5a48;transition:color .2s}
+.footer button.lang:hover,.footer button.lang:focus-visible{color:#f1f2f5}
+[data-i18n][dir="auto"]{unicode-bidi:plaintext}
