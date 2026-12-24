@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64">
-  <!-- GitHub profile picture of mayes1k (same image the site shows in the hero) -->
-  <defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs>
-  <rect width="64" height="64" rx="14" fill="#0a0a0b"/>
-  <image clip-path="url(#r)" width="64" height="64" preserveAspectRatio="xMidYMid slice" href="https://github.com/mayes1k.png?size=128" xlink:href="https://github.com/mayes1k.png?size=128"/>
-</svg>
